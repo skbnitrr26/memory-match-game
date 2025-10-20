@@ -1,23 +1,29 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 
 // --- IMPORTANT INSTRUCTIONS FOR YOUR IMAGES ---
 // Uncomment these lines and add your images inside `src/assets` to use personal photos
-import sumit from './assets/sumit.jpg';
-import anuj from './assets/anuj.jpg';
-import anmol from './assets/anmol.jpg';
-import guddi from './assets/guddi.jpg';
-import rishu from './assets/rishu.jpg';
-import riya from './assets/riya.jpg';
-import gautam from './assets/gautam.jpg';
-import roshan from './assets/roshan.jpg';
-import alok from './assets/alok.jpg';
-import sonu from './assets/sonu.jpg';
-import rohit from './assets/rohit.jpg';
-import vicky from './assets/vicky.jpg';
-import ankit from './assets/ankit.jpg';
-import sakshi from './assets/sakshi.jpg';
-import prince from './assets/prince.jpg';
+import sumit from "./assets/sumit.jpg";
+import anuj from "./assets/anuj.jpg";
+import anmol from "./assets/anmol.jpg";
+import guddi from "./assets/guddi.jpg";
+import rishu from "./assets/rishu.jpg";
+import riya from "./assets/riya.jpg";
+import poo from "./assets/poo.jpg";
+import roshan from "./assets/roshan.jpg";
+import alok from "./assets/alok.jpg";
+import sonu from "./assets/sonu.jpg";
+import rohit from "./assets/rohit.jpg";
+import gautam from "./assets/gautam.jpg";
+import ankit from "./assets/ankit.jpg";
+import sakshi from "./assets/sakshi.jpg";
+import prince from "./assets/prince.jpg";
+import vicky from "./assets/vicky.jpg";
+import amit from "./assets/amit.jpg";
+import piyush from "./assets/piyush.jpg";
+import bholu from "./assets/bholu.jpg";
+import suraj from "./assets/suraj.jpg";
 
+// --- Helper Functions ---
 // --- Helper Functions ---
 const shuffleArray = (array) => {
   const newArray = [...array];
@@ -31,11 +37,14 @@ const shuffleArray = (array) => {
 const formatTime = (seconds) => {
   const minutes = Math.floor(seconds / 60);
   const remainingSeconds = seconds % 60;
-  return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+  return `${minutes.toString().padStart(2, "0")}:${remainingSeconds
+    .toString()
+    .padStart(2, "0")}`;
 };
 
-// --- Step 2: Placeholder Images (Active) ---
+// --- Card Data ---
 // const allCardImages = [
+//   // ... (your existing 15 placeholder URLs)
 //   'https://placehold.co/128x128/818cf8/ffffff?text=Sumit',
 //   'https://placehold.co/128x128/a78bfa/ffffff?text=Anuj',
 //   'https://placehold.co/128x128/f472b6/ffffff?text=Anmol',
@@ -51,19 +60,44 @@ const formatTime = (seconds) => {
 //   'https://placehold.co/128x128/93c5fd/ffffff?text=Alok',
 //   'https://placehold.co/128x128/fdba74/ffffff?text=Sakshi',
 //   'https://placehold.co/128x128/d8b4fe/ffffff?text=Prince',
+//   // NEW: Added 5 more placeholders to make 20 total
+//   'https://placehold.co/128x128/fca5a5/ffffff?text=P',
+//   'https://placehold.co/128x128/9ca3af/ffffff?text=Q',
+//   'https://placehold.co/128x128/6ee7b7/ffffff?text=R',
+//   'https://placehold.co/128x128/fde047/ffffff?text=S',
+//   'https://placehold.co/128x128/a5b4fc/ffffff?text=T',
 // ];
 
-// --- Step 3: Uncomment below list to use real images ---
+// --- Step 2: When using real images, add your new imports to this array ---
 const allCardImages = [
-  sumit, anuj, anmol, guddi, rishu,
-  riya, gautam, roshan, alok, sonu, rohit, vicky,
-  ankit, sakshi, prince,
+  sumit,
+  anuj,
+  anmol,
+  guddi,
+  rishu,
+  riya,
+  poo,
+  roshan,
+  alok,
+  sonu,
+  rohit,
+  gautam,
+  ankit,
+  sakshi,
+  prince,
+  vicky,
+  amit,
+  piyush,
+  bholu,
+  suraj, // NEW: Add new images here
 ];
 
+// NEW: Updated difficulty settings to include an "Expert" level
 const difficultySettings = {
-  easy: { pairs: 6, label: 'Easy' },
-  medium: { pairs: 10, label: 'Medium' },
-  hard: { pairs: 15, label: 'Hard' },
+  easy: { pairs: 6, label: "Easy" },
+  medium: { pairs: 10, label: "Medium" },
+  hard: { pairs: 15, label: "Hard" },
+  expert: { pairs: 20, label: "Expert" },
 };
 
 const generateCards = (difficulty) => {
@@ -81,7 +115,7 @@ const generateCards = (difficulty) => {
 // --- Card Component ---
 const Card = ({ card, onCardClick }) => {
   const cardInnerClass = `relative w-full h-full text-center transition-transform duration-500 transform-style-3d ${
-    card.isFlipped || card.isMatched ? 'rotate-y-180' : ''
+    card.isFlipped || card.isMatched ? "rotate-y-180" : ""
   }`;
 
   return (
@@ -92,11 +126,17 @@ const Card = ({ card, onCardClick }) => {
       <div className={cardInnerClass}>
         {/* Front Side */}
         <div className="absolute w-full h-full backface-hidden rounded-lg bg-indigo-500 flex items-center justify-center shadow-lg overflow-hidden">
-          <span className="text-3xl sm:text-4xl font-black text-indigo-300 opacity-25 -rotate-12 select-none">sumit</span>
+          <span className="text-3xl sm:text-4xl font-black text-indigo-300 opacity-25 -rotate-12 select-none">
+            sumit
+          </span>
         </div>
         {/* Back Side */}
         <div className="absolute w-full h-full backface-hidden rounded-lg bg-white flex items-center justify-center shadow-lg rotate-y-180">
-          <img src={card.image} alt="Card Face" className="w-full h-full object-cover rounded-lg" />
+          <img
+            src={card.image}
+            alt="Card Face"
+            className="w-full h-full object-cover rounded-lg"
+          />
         </div>
       </div>
     </div>
@@ -113,19 +153,20 @@ export default function App() {
   const [gameOver, setGameOver] = useState(false);
   const [isChecking, setIsChecking] = useState(false);
   const [difficulty, setDifficulty] = useState(null);
-  const [reaction, setReaction] = useState(null);
 
   const [highScores, setHighScores] = useState(() => {
     try {
-      const saved = localStorage.getItem('memoryMatchHighScores');
-      return saved ? JSON.parse(saved) : { easy: null, medium: null, hard: null };
+      const saved = localStorage.getItem("memoryMatchHighScores");
+      return saved
+        ? JSON.parse(saved)
+        : { easy: null, medium: null, hard: null, expert: null };
     } catch {
-      return { easy: null, medium: null, hard: null };
+      return { easy: null, medium: null, hard: null, expert: null };
     }
   });
 
   useEffect(() => {
-    localStorage.setItem('memoryMatchHighScores', JSON.stringify(highScores));
+    localStorage.setItem("memoryMatchHighScores", JSON.stringify(highScores));
   }, [highScores]);
 
   // Timer
@@ -137,39 +178,30 @@ export default function App() {
     return () => clearInterval(timer);
   }, [gameStarted, gameOver]);
 
-  const successEmojis = ['🎉', '✨', '🙌', '💯', '🔥', '🤩'];
-  const missEmojis = ['🤔', '😬', '🤦‍♂️', '🤷‍♀️', '🤨', '👀'];
-
   // Check for matches
   useEffect(() => {
     if (flippedCards.length === 2) {
       setIsChecking(true);
       const [firstId, secondId] = flippedCards;
-      const first = cards.find(c => c.id === firstId);
-      const second = cards.find(c => c.id === secondId);
-
-      const triggerReaction = (type) => {
-        const emoji = (type === 'success' ? successEmojis : missEmojis)[
-          Math.floor(Math.random() * 6)
-        ];
-        setReaction(emoji);
-        setTimeout(() => setReaction(null), 800);
-      };
+      const first = cards.find((c) => c.id === firstId);
+      const second = cards.find((c) => c.id === secondId);
 
       if (first.image === second.image) {
-        triggerReaction('success');
         setCards((prev) =>
           prev.map((c) =>
-            c.id === firstId || c.id === secondId ? { ...c, isMatched: true } : c
+            c.id === firstId || c.id === secondId
+              ? { ...c, isMatched: true }
+              : c
           )
         );
         resetFlippedCards();
       } else {
-        triggerReaction('miss');
         setTimeout(() => {
           setCards((prev) =>
             prev.map((c) =>
-              c.id === firstId || c.id === secondId ? { ...c, isFlipped: false } : c
+              c.id === firstId || c.id === secondId
+                ? { ...c, isFlipped: false }
+                : c
             )
           );
           resetFlippedCards();
@@ -184,7 +216,10 @@ export default function App() {
     if (cards.length > 0 && cards.every((c) => c.isMatched)) {
       setGameOver(true);
       setGameStarted(false);
-      if (difficulty && (highScores[difficulty] === null || moves < highScores[difficulty])) {
+      if (
+        difficulty &&
+        (highScores[difficulty] === null || moves < highScores[difficulty])
+      ) {
         setHighScores((prev) => ({ ...prev, [difficulty]: moves }));
       }
     }
@@ -192,10 +227,17 @@ export default function App() {
 
   const handleCardClick = (id) => {
     if (!gameStarted && !gameOver) setGameStarted(true);
-    const clickedCard = cards.find(c => c.id === id);
-    if (isChecking || flippedCards.length === 2 || clickedCard.isFlipped || clickedCard.isMatched)
+    const clickedCard = cards.find((c) => c.id === id);
+    if (
+      isChecking ||
+      flippedCards.length === 2 ||
+      clickedCard.isFlipped ||
+      clickedCard.isMatched
+    )
       return;
-    setCards((prev) => prev.map((c) => (c.id === id ? { ...c, isFlipped: true } : c)));
+    setCards((prev) =>
+      prev.map((c) => (c.id === id ? { ...c, isFlipped: true } : c))
+    );
     setFlippedCards((prev) => [...prev, id]);
   };
 
@@ -215,7 +257,6 @@ export default function App() {
     setIsChecking(false);
   };
 
-  // ✅ YOUR WORKING BACK FUNCTION
   const handleGoBack = () => {
     setDifficulty(null);
     setCards([]);
@@ -236,10 +277,12 @@ export default function App() {
     setIsChecking(false);
   };
 
+  // NEW: Added a grid layout for the "Expert" level
   const gridClasses = {
-    easy: 'grid grid-cols-4 gap-2 sm:gap-4',
-    medium: 'grid grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-4',
-    hard: 'grid grid-cols-5 sm:grid-cols-6 gap-2 sm:gap-3',
+    easy: "grid grid-cols-4 gap-2 sm:gap-4",
+    medium: "grid grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-4",
+    hard: "grid grid-cols-5 sm:grid-cols-6 gap-2 sm:gap-3",
+    expert: "grid grid-cols-5 sm:grid-cols-8 gap-1 sm:gap-2",
   };
 
   return (
@@ -254,13 +297,12 @@ export default function App() {
             &larr;
           </button>
         )}
-        <div className="flex-grow relative">
-          <h1 className="text-4xl sm:text-5xl font-bold text-indigo-400">Memory Match</h1>
-          {!difficulty && <p className="text-gray-400 mt-2">Select a difficulty to start!</p>}
-          {reaction && (
-            <div className="absolute -top-16 left-1/2 -translate-x-1/2 text-6xl animate-pop-out">
-              {reaction}
-            </div>
+        <div className="flex-grow">
+          <h1 className="text-4xl sm:text-5xl font-bold text-indigo-400">
+            Memory Match
+          </h1>
+          {!difficulty && (
+            <p className="text-gray-400 mt-2">Select a difficulty to start!</p>
           )}
         </div>
       </div>
@@ -268,14 +310,17 @@ export default function App() {
       {/* Difficulty Selection or Game Board */}
       {!difficulty ? (
         <div className="bg-gray-800 p-8 rounded-lg shadow-lg flex flex-col space-y-4 w-full max-w-sm animate-fade-in-up">
-          <h2 className="text-2xl font-semibold text-center text-white mb-4">Choose Difficulty</h2>
+          <h2 className="text-2xl font-semibold text-center text-white mb-4">
+            Choose Difficulty
+          </h2>
           {Object.keys(difficultySettings).map((level) => (
             <button
               key={level}
               onClick={() => handleDifficultySelect(level)}
               className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 sm:py-3 sm:px-8 rounded-lg text-base sm:text-lg transition-transform transform hover:scale-105 capitalize"
             >
-              {difficultySettings[level].label} ({difficultySettings[level].pairs} pairs)
+              {difficultySettings[level].label} (
+              {difficultySettings[level].pairs} pairs)
             </button>
           ))}
         </div>
@@ -283,17 +328,24 @@ export default function App() {
         <>
           <div className="flex items-center space-x-4 sm:space-x-6 mb-6 bg-gray-800 p-3 rounded-lg shadow-inner w-full max-w-md justify-around animate-fade-in-up">
             <div className="text-base sm:text-lg text-center">
-              Moves<br />
-              <span className="font-bold text-lg sm:text-xl text-indigo-300">{moves}</span>
-            </div>
-            <div className="text-base sm:text-lg text-center">
-              Time<br />
-              <span className="font-bold text-lg sm:text-xl text-indigo-300">{formatTime(time)}</span>
-            </div>
-            <div className="text-base sm:text-lg text-center">
-              Best<br />
+              Moves
+              <br />
               <span className="font-bold text-lg sm:text-xl text-indigo-300">
-                {highScores[difficulty] || '-'}
+                {moves}
+              </span>
+            </div>
+            <div className="text-base sm:text-lg text-center">
+              Time
+              <br />
+              <span className="font-bold text-lg sm:text-xl text-indigo-300">
+                {formatTime(time)}
+              </span>
+            </div>
+            <div className="text-base sm:text-lg text-center">
+              Best
+              <br />
+              <span className="font-bold text-lg sm:text-xl text-indigo-300">
+                {highScores[difficulty] || "-"}
               </span>
             </div>
           </div>
@@ -306,9 +358,13 @@ export default function App() {
 
           {gameOver && (
             <div className="bg-gray-800 rounded-lg p-6 sm:p-8 text-center shadow-2xl animate-fade-in-up mt-8 w-full max-w-sm">
-              <h2 className="text-3xl font-bold text-green-400 mb-2">You Won!</h2>
+              <h2 className="text-3xl font-bold text-green-400 mb-2">
+                You Won!
+              </h2>
               {moves === highScores[difficulty] && (
-                <p className="text-yellow-400 font-bold mb-4">New High Score!</p>
+                <p className="text-yellow-400 font-bold mb-4">
+                  New High Score!
+                </p>
               )}
               <p className="text-gray-300 mb-6">
                 You matched all pairs in {formatTime(time)} with {moves} moves.
@@ -350,26 +406,7 @@ export default function App() {
         .animate-fade-in-up {
           animation: fade-in-up 0.5s ease-out forwards;
         }
-        @keyframes pop-out {
-          0% {
-            transform: scale(0) rotate(-180deg);
-            opacity: 0;
-          }
-          60% {
-            transform: scale(1.2) rotate(10deg);
-            opacity: 1;
-          }
-          100% {
-            transform: scale(0) rotate(180deg);
-            opacity: 0;
-          }
-        }
-        .animate-pop-out {
-          animation: pop-out 1s ease-in-out forwards;
-        }
       `}</style>
     </div>
   );
 }
-
-
